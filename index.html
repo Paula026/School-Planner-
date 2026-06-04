@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <title>School Planner</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #121212;
+            color: white;
+            padding: 20px;
+        }
+
+        h1, h2 {
+            text-align: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+            background: white;
+            color: black;
+        }
+
+        td, th {
+            border: 1px solid gray;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .calendar-container {
+            max-width: 800px;
+            margin: auto;
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .header button {
+            font-size: 20px;
+            padding: 10px;
+            background: #2a2a2a;
+            color: white;
+            border: 1px solid gray;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        #calendar {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 8px;
+        }
+
+        /* Días de la semana (L, M, M, J, V...) */
+        .day-name {
+            text-align: center;
+            font-weight: bold;
+            color: #4da6ff;
+            padding-bottom: 5px;
+        }
+
+        /* Celdas de los días visibles garantizadas */
+        .day {
+            background: #252525 !important;
+            color: white !important;
+            padding: 15px 5px;
+            text-align: center;
+            border-radius: 10px;
+            cursor: pointer;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 55px;
+            box-sizing: border-box;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .day:hover {
+            background: #383838 !important;
+        }
+
+        .selected {
+            border: 2px solid #4da6ff !important;
+            background: #2a3a4a !important;
+        }
+
+        .tasks {
+            margin-top: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            box-sizing: border-box;
+            background: #1f1f1f;
+            color: white;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        .tasks button {
+            padding: 10px 20px;
+            cursor: pointer;
+            background: #4da6ff;
+            color: black;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        .tasks button:hover {
+            background: #357abd;
+        }
+
+        ul {
+            padding: 0;
+            list-style: none;
+        }
+
+        li {
+            margin: 10px 0;
+            background: #222;
+            padding: 12px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #4da6ff;
+        }
+
+        /* La barrita azul de tareas */
+        .task-indicator-bar {
+            width: 22px;
+            height: 4px;
+            background-color: #4da6ff !important;
+            border-radius: 2px;
+            margin-top: 6px;
+            display: block;
+        }
+
+        /* Botón de eliminar */
+        .delete-btn {
+            background: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .delete-btn:hover {
+            background: #ff1a1a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>📚 School Planner</h1>
+
+    <h2>Horario de Clases - 10° Darwin</h2>
+
+    <table>
+        <tr>
+            <th>Hora</th>
+            <th>Lunes</th>
+            <th>Martes</th>
+            <th>Miércoles</th>
+            <th>Jueves</th>
+            <th>Viernes</th>
+        </tr>
+
+        <tr>
+            <td>07:30-08:10</td>
+            <td>Desarrollo Personal / Social</td>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Matemática</td>
+            <td>Inglés</td>
+        </tr>
+
+        <tr>
+            <td>08:15-08:55</td>
+            <td>Literatura</td>
+            <td>Inglés</td>
+            <td>Inglés</td>
+            <td>Matemática</td>
+            <td>Inglés</td>
+        </tr>
+
+        <tr>
+            <td>09:00-09:40</td>
+            <td>Matemática</td>
+            <td>Matemática</td>
+            <td>Estudios Sociales</td>
+            <td>Computación</td>
+            <td>Matemática</td>
+        </tr>
+
+        <tr>
+            <td colspan="6" style="background-color: #ffeaa7; font-weight: bold; color: #d63031; letter-spacing: 2px;">RECREO</td>
+        </tr>
+
+        <tr>
+            <td>10:05-10:45</td>
+            <td>Inglés</td>
+            <td>Estudios Sociales</td>
+            <td>Ciencias Naturales</td>
+            <td>Inglés</td>
+            <td>Arte/Tecnología</td>
+        </tr>
+
+        <tr>
+            <td>10:50-11:30</td>
+            <td>Inglés</td>
+            <td>Literatura</td>
+            <td>Ciencias Naturales</td>
+            <td>Inglés</td>
+            <td>Estudios Sociales</td>
+        </tr>
+
+        <tr>
+            <td>11:35-12:15</td>
+            <td>Educación Física</td>
+            <td>Arte/Tecnología</td>
+            <td>Educación Física</td>
+            <td>Taller de Escritura</td>
+            <td>Taller de Escritura</td>
+        </tr>
+
+        <tr>
+            <td colspan="6" style="background-color: #ffeaa7; font-weight: bold; color: #d63031; letter-spacing: 2px;">RECREO</td>
+        </tr>
+
+        <tr>
+            <td>12:50-13:30</td>
+            <td>Comunicación</td>
+            <td>Taller de Escritura</td>
+            <td>Matemática</td>
+            <td>Literatura</td>
+            <td>Clubes</td>
+        </tr>
+
+        <tr>
+            <td>13:35-14:15</td>
+            <td>Comunicación</td>
+            <td>Ciencias Naturales</td>
+            <td>Matemática</td>
+            <td>Ciencias Naturales</td>
+            <td>Clubes</td>
+        </tr>
+    </table>
+
+    <div class="calendar-container">
+        <div class="header">
+            <button onclick="changeMonth(-1)">◀</button>
+            <h2 id="monthYear"></h2>
+            <button onclick="changeMonth(1)">▶</button>
+        </div>
+        <div id="calendar"></div>
+    </div>
+
+    <div class="tasks">
+        <h2 id="selectedDate">Selecciona un día</h2>
+        <input type="text" id="subject" placeholder="Materia">
+        <input type="text" id="taskText" placeholder="Task (Ej: English Homework Speech)">
+        <button onclick="addTask()">Add Task</button>
+        <ul id="taskList"></ul>
+    </div>
+
+    <script>
+        let currentDate = new Date();
+        let selectedDate = "";
+
+        window.onload = function() {
+            renderCalendar();
+        };
+
+        function renderCalendar(){
+            const calendar = document.getElementById("calendar");
+            if (!calendar) return;
+            calendar.innerHTML = "";
+
+            let year = currentDate.getFullYear();
+            let month = currentDate.getMonth();
+
+            document.getElementById("monthYear").innerText = currentDate.toLocaleString("default", {
+                month: "long",
+                year: "numeric"
+            });
+
+            // Añadir etiquetas para los días de la semana
+            const weekDays = ['Do', 'Lu', 'Ma', 'Mi', 'Ju', 'Vi', 'Sá'];
+            weekDays.forEach(day => {
+                let dayNameDiv = document.createElement("div");
+                dayNameDiv.className = "day-name";
+                dayNameDiv.innerText = day;
+                calendar.appendChild(dayNameDiv);
+            });
+
+            let tasks = JSON.parse(localStorage.getItem("tasks")) || {};
+            
+            // Obtener el día de la semana en que inicia el mes y los días totales
+            let firstDayIndex = new Date(year, month, 1).getDay();
+            let daysInMonth = new Date(year, month + 1, 0).getDate();
+
+            // Rellenar espacios vacíos si el mes no empieza en Domingo
+            for(let i = 0; i < firstDayIndex; i++) {
+                let emptyDiv = document.createElement("div");
+                calendar.appendChild(emptyDiv);
+            }
+
+            // Pintar los días del mes
+            for(let day = 1; day <= daysInMonth; day++){
+                let div = document.createElement("div");
+                div.className = "day";
+                div.innerText = day;
+
+                let monthStr = String(month + 1).padStart(2, '0');
+                let dayStr = String(day).padStart(2, '0');
+                let dateKey = `${year}-${monthStr}-${dayStr}`;
+
+                if (selectedDate === dateKey) {
+                    div.classList.add("selected");
+                }
+
+                if (tasks[dateKey] && tasks[dateKey].length > 0) {
+                    let bar = document.createElement("div");
+                    bar.className = "task-indicator-bar";
+                    div.appendChild(bar);
+                }
+
+                div.onclick = () => selectDay(year, month, day, div);
+                calendar.appendChild(div);
+            }
+        }
+
+        function changeMonth(direction){
+            currentDate.setMonth(currentDate.getMonth() + direction);
+            renderCalendar();
+        }
+
+        function selectDay(year, month, day, element){
+
+document.querySelectorAll(".day").forEach(d => d.classList.remove("selected"));
+element.classList.add("selected");
+let monthStr = String(month + 1).padStart(2, '0');
+let dayStr = String(day).padStart(2, '0');
+selectedDate = ${year}-${monthStr}-${dayStr};
+document.getElementById("selectedDate").innerText = Tasks for ${day}/${month + 1}/${year};
+showTasks();
+}
+function addTask(){
+if(selectedDate === ""){
+alert("Select a day first");
+return;
+}
+let subject = document.getElementById("subject").value.trim();
+let task = document.getElementById("taskText").value.trim();
+if(task === "") {
+alert("Please enter a task description");
+return;
+}
+if(subject === "") subject = "General";
+let tasks = JSON.parse(localStorage.getItem("tasks")) || {};
+if(!tasks[selectedDate]) tasks[selectedDate] = [];
+tasks[selectedDate].push({ subject, task });
+localStorage.setItem("tasks", JSON.stringify(tasks));
+document.getElementById("subject").value = "";
+document.getElementById("taskText").value = "";
+renderCalendar();
+showTasks();
+}
+function showTasks(){
+let tasks = JSON.parse(localStorage.getItem("tasks")) || {};
+let list = document.getElementById("taskList");
+list.innerHTML = "";
+if(!tasks[selectedDate] || tasks[selectedDate].length === 0) return;
+tasks[selectedDate].forEach((item, index) => {
+let li = document.createElement("li");
+li.innerHTML = <div> <b style="color:#4da6ff;">${item.subject}</b><br>${item.task} </div> <button class="delete-btn" onclick="deleteTask(${index})">Eliminar</button>;
+list.appendChild(li);
+});
+}
+function deleteTask(index) {
+let tasks = JSON.parse(localStorage.getItem("tasks")) || {};
+if (tasks[selectedDate]) {
+tasks[selectedDate].splice(index, 1);
+if (tasks[selectedDate].length === 0) {
+delete tasks[selectedDate];
+}
+localStorage.setItem("tasks", JSON.stringify(tasks));
+renderCalendar();
+showTasks();
+}
+}
+
+
+
+
